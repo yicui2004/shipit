@@ -2,222 +2,336 @@
 
 ## What is ShipIt?
 
-ShipIt is a terminal-based CLI framework inspired by BMAD-METHOD, but simplified to focus on just two essential personalities: **Developer** and **Tester**. It works with both Claude Code and Gemini CLI.
+ShipIt is a **spec-driven AI development framework** implemented as terminal-based CLI personalities for Claude Code and Gemini CLI.
 
-## Project Goals
+Based on the **Architect-Builder pattern** and inspired by BMAD-METHOD, ShipIt transforms AI-assisted development by enforcing clear role separation and specification-first workflows.
 
-1. **Simplicity**: Just two personalities, no complex setup
-2. **Terminal-First**: Pure CLI experience, works anywhere
-3. **Workflow-Driven**: Guided processes for common dev/test tasks
-4. **Multi-Platform**: Support both Claude Code and Gemini CLI
-5. **Easy Customization**: Plain markdown files you can edit
+## Core Philosophy
 
-## What's Included
+**"AI is an incredible executor, but a terrible architect."**
 
-### Core Components
+ShipIt separates these concerns:
+- **Humans (Architect)** → Define specifications with clarity
+- **AI (Builder)** → Execute with 95%+ precision
+- **Tests (Tester)** → Validate the contract
 
-1. **Two Personalities**
-   - Developer: Focus on building, refactoring, debugging
-   - Tester: Focus on test planning, writing tests, coverage analysis
+## The 50-20-30 Rule
 
-2. **Six Workflow Guides**
-   - Developer: implement-feature, refactor-code, debug-issue
-   - Tester: create-test-plan, write-tests, review-coverage
+Time allocation for AI-assisted development:
 
-3. **Multi-Platform Support**
-   - Claude Code slash commands (`.claude/commands/`)
-   - Gemini CLI slash commands (`.gemini/commands/`)
+- **50% Planning & Thinking** (Architect) - Requirements, specs, architecture
+- **20% Building with AI** (Builder) - Precision implementation
+- **30% Testing & Validation** (Tester) - Spec validation
 
-4. **Complete Documentation**
-   - README.md: Overview and introduction
-   - INSTALL.md: Installation instructions
-   - USAGE.md: Detailed usage guide
-   - QUICKREF.md: One-page quick reference
-   - LICENSE: MIT license
+## Three Personalities
 
-### File Structure
+### 1. Architect (`/architect`)
+**Role**: Strategic planning and specification writing
+
+**Responsibilities**:
+- Explore problem space
+- Create Product Requirements Documents (PRDs)
+- Make technical decisions with justifications
+- Design system architecture
+- Write explicit implementation specifications
+- Define edge cases and error handling
+- Create test cases
+
+**Key Principle**: "No Vibe Coding" - Reject ambiguity, demand explicit specifications
+
+**Workflows**:
+- `brainstorm-and-document.md` - Problem exploration to PRD
+- `plan-and-specify.md` - Technical design to implementation spec
+
+### 2. Builder (`/builder`)
+**Role**: Precision implementation
+
+**Responsibilities**:
+- Implement exactly to specification
+- Achieve 95%+ accuracy on first attempt
+- Use AI with precise prompts
+- Validate continuously against acceptance criteria
+- Stop and ask when specs are ambiguous
+- Never make architectural assumptions
+
+**Key Principle**: "Execute with precision, defer to specs for decisions"
+
+**Workflows**:
+- `implement-from-spec.md` - Specification to validated code
+
+### 3. Tester (`/tester`)
+**Role**: Specification validation
+
+**Responsibilities**:
+- Validate implementation against specification
+- Create 1:1 test-to-requirement mapping
+- Test all edge cases per spec
+- Test all error conditions per spec
+- Report deviations with precision
+- Achieve 100% spec coverage
+
+**Key Principle**: "Test the spec, not your assumptions"
+
+**Workflows**:
+- `validate-against-spec.md` - Implementation to validated tests
+
+## Development Workflow
 
 ```
-shipit/
-  .claude/                    # Claude Code integration
-    commands/
-      coder.md                # /coder command
-      tester.md               # /tester command
+1. /architect → Create specification
+   - Brainstorm problem space
+   - Document requirements (PRD)
+   - Plan architecture
+   - Write implementation spec
 
-  .gemini/                    # Gemini CLI integration
-    commands/
-      coder.md                # /coder command
-      tester.md               # /tester command
+2. /builder → Implement to spec
+   - Verify spec completeness
+   - Implement with 95%+ accuracy
+   - Validate continuously
 
-  personalities/              # Personality definitions
-    developer.md              # Developer personality & principles
-    tester.md                 # Tester personality & principles
+3. /tester → Validate implementation
+   - Map tests to requirements
+   - Test all spec requirements
+   - Report deviations
 
-  workflows/                  # Detailed workflow guides
-    developer/
-      implement-feature.md
-      refactor-code.md
-      debug-issue.md
-    tester/
-      create-test-plan.md
-      write-tests.md
-      review-coverage.md
+4. Iterate as needed:
+   - Spec violations → /builder fixes
+   - Spec gaps → /architect updates
+   - Spec ambiguity → /architect clarifies
 
-  README.md                   # Main documentation
-  INSTALL.md                  # Installation guide
-  USAGE.md                    # Usage guide
-  QUICKREF.md                 # Quick reference
-  SUMMARY.md                  # This file
-  LICENSE                     # MIT license
+5. Ship when all tests pass ✅
 ```
-
-## How It Works
-
-### Claude Code Integration
-
-The `.claude/commands/` directory contains markdown files that Claude Code recognizes as slash commands:
-
-- `/coder` → Loads `coder.md` → Activates developer personality
-- `/tester` → Loads `tester.md` → Activates tester personality
-
-Each command file:
-1. Uses frontmatter to describe the command
-2. References personality files using `{{file:personalities/*.md}}`
-3. Provides context and guidance for the AI
-
-### Gemini CLI Integration
-
-The `.gemini/commands/` directory works similarly for Gemini CLI:
-
-- `/coder` → Loads developer personality with inline definitions
-- `/tester` → Loads tester personality with inline definitions
-
-Note: Gemini commands include personality content inline since Gemini CLI may not support file references.
-
-### Personalities
-
-Each personality file defines:
-- **Role**: What the AI should focus on
-- **Expertise**: Areas of knowledge
-- **Approach**: How to tackle problems
-- **Principles**: Core guidelines (SOLID, DRY, KISS, etc.)
-- **Focus Areas**: What to prioritize
-- **Communication Style**: How to interact with users
-
-### Workflows
-
-Each workflow provides a step-by-step guide for common tasks:
-- Phases to follow
-- Checklists to complete
-- Best practices to apply
-- Common pitfalls to avoid
 
 ## Key Features
 
-### 1. Simple Commands
+### Spec-Driven Development
+- Specifications first, implementation second
+- Eliminates "vibe coding"
+- Achieves 95%+ implementation accuracy
 
+### Role Separation
+- Architect: Plans and specifies
+- Builder: Executes with precision
+- Tester: Validates against spec
+
+### Quality Enforcement
+- No ambiguous specifications allowed
+- Builder stops when spec unclear
+- Tester validates 100% of requirements
+
+### Multi-Platform
+- Works with Claude Code (`.claude/commands/`)
+- Works with Gemini CLI (`.gemini/commands/`)
+
+### Zero Dependencies
+- Just markdown files
+- Copy to install
+- Edit to customize
+
+## File Structure
+
+```
+shipit/
+├── .claude/commands/          # Claude Code slash commands
+│   ├── architect.md          # /architect command
+│   ├── builder.md            # /builder command
+│   └── tester.md             # /tester command
+│
+├── .gemini/commands/          # Gemini CLI slash commands
+│   ├── architect.md          # /architect command
+│   ├── builder.md            # /builder command
+│   └── tester.md             # /tester command
+│
+├── personalities/             # Personality definitions
+│   ├── architect.md          # Architect role, philosophy, checklists
+│   ├── builder.md            # Builder role, discipline, standards
+│   └── tester.md             # Tester role, validation, reporting
+│
+├── workflows/                 # Step-by-step workflow guides
+│   ├── architect/
+│   │   ├── brainstorm-and-document.md    # Problem → PRD
+│   │   └── plan-and-specify.md           # PRD → Implementation spec
+│   ├── builder/
+│   │   └── implement-from-spec.md        # Spec → Code
+│   └── tester/
+│       └── validate-against-spec.md      # Code → Validated tests
+│
+├── README.md                  # Overview and features
+├── INSTALL.md                 # Installation instructions
+├── USAGE.md                   # Detailed usage guide
+├── QUICKREF.md                # One-page quick reference
+├── SUMMARY.md                 # This file
+└── LICENSE                    # MIT license
+```
+
+## Specification Quality
+
+### Good Specification Example
+```markdown
+Function: calculateDiscount
+Input:
+  - price: number (>0, max 999999.99, 2 decimals)
+  - code: string (4-16 alphanumeric, case insensitive)
+Output:
+  - number: discounted price (2 decimals), OR
+  - null: if code invalid
+Edge Cases:
+  - price = 0: return null
+  - price < 0: return null
+  - code = "": return null
+Error Handling:
+  - DB error: throw DatabaseError
+  - Log all errors with context
+Performance:
+  - Execution: <100ms
+Examples:
+  - calculateDiscount(100, "SAVE20") → 80.00
+  - calculateDiscount(0, "SAVE20") → null
+```
+
+### Bad Specification Example
+```markdown
+Function: calculateDiscount
+- Takes price and code
+- Returns discount
+- Handle errors properly
+- Make it fast
+```
+
+## Key Principles
+
+### 1. Explicit Over Implicit
+❌ "Handle errors appropriately"
+✅ "Return 400 for invalid input, 404 for not found, 500 for server errors"
+
+### 2. Concrete Over Abstract
+❌ "Make it performant"
+✅ "Response time <200ms at p95 for 1000 concurrent users"
+
+### 3. Complete Over Partial
+❌ "Validate input"
+✅ "Validate: price >0, email matches regex, name length 1-100 chars"
+
+### 4. Test Spec, Not Assumptions
+❌ Testing what tester thinks should happen
+✅ Testing what specification says should happen
+
+## Success Metrics
+
+Target metrics for spec-driven development:
+
+| Metric | Target | Measures |
+|--------|--------|----------|
+| Spec Completeness | 100% | All requirements specified |
+| Implementation Accuracy | 95%+ | First-pass spec compliance |
+| Spec Coverage | 100% | All requirements tested |
+| Code Coverage | 80%+ | Lines/branches covered |
+| First-Pass Success | 80%+ | Tests pass without fixes |
+
+## Use Cases
+
+### 1. New Feature Development
+Architect → Spec → Builder → Code → Tester → Validate → Ship
+
+### 2. Bug Fixes
+Architect → Spec fix → Builder → Implement → Tester → Regression tests → Ship
+
+### 3. Refactoring
+Tester → Coverage check → Architect → Spec refactor → Builder → Implement → Tester → Validate → Ship
+
+### 4. Technical Debt
+Architect → Spec improvements → Builder → Implement → Tester → Validate → Ship
+
+## Benefits
+
+### For Individuals
+- **Higher quality code** through specification discipline
+- **Fewer bugs** caught by explicit specs and testing
+- **Faster development** with clear specifications (less rework)
+- **Better architecture** through systematic planning
+
+### For Teams
+- **Shared understanding** through explicit specifications
+- **Consistent approach** via personality-driven workflows
+- **Better collaboration** with clear role separation
+- **Knowledge transfer** through documented specs
+
+### For AI-Assisted Development
+- **95%+ accuracy** when AI has clear specs
+- **Reduced iteration** with unambiguous requirements
+- **Better prompts** from specification discipline
+- **Predictable results** from structured workflows
+
+## Comparison to Alternatives
+
+### vs. BMAD-METHOD
+- **BMAD**: 19+ agents, 50+ workflows, enterprise-focused
+- **ShipIt**: 3 roles, 4 workflows, spec-driven focused
+
+### vs. Traditional Development
+- **Traditional**: Code-first, fix later
+- **ShipIt**: Spec-first, build right
+
+### vs. Ad-hoc AI Coding
+- **Ad-hoc**: Vague prompts, inconsistent results
+- **ShipIt**: Explicit specs, 95%+ accuracy
+
+## Getting Started
+
+### Quick Start (5 minutes)
 ```bash
-/coder    # Developer mode
-/tester   # Tester mode
+# Copy commands to your project
+cp -r shipit/.claude your-project/
+
+# Try it
+cd your-project
+/architect
+> "I want to add a simple calculator function"
 ```
 
-### 2. Context Switching
-
-```bash
-/coder    # Build feature
-/tester   # Test feature
-/coder    # Refactor based on tests
-```
-
-### 3. Workflow Guidance
-
-Each personality has structured workflows:
-- Developer: implement → refactor → debug
-- Tester: plan → write → analyze
-
-### 4. Customizable
-
-Everything is markdown files:
-- Edit personalities to match your style
-- Add custom workflows
-- Modify for your tech stack
-- Create team versions
-
-## Usage Patterns
-
-### Pattern 1: Feature Development
-
-```
-/coder → implement feature
-/tester → create test plan
-/tester → write tests
-/coder → refactor
-```
-
-### Pattern 2: Bug Fix
-
-```
-/coder → debug issue
-/coder → fix bug
-/tester → add regression tests
-```
-
-### Pattern 3: Refactoring
-
-```
-/tester → check coverage
-/coder → refactor code
-/tester → verify tests pass
-```
-
-## Comparison with BMAD-METHOD
-
-| Aspect | BMAD-METHOD | ShipIt |
-|--------|-------------|--------|
-| **Scope** | Full enterprise development | Essential dev/test workflow |
-| **Agents** | 19+ specialized agents | 2 personalities |
-| **Workflows** | 50+ workflows | 6 core workflows |
-| **Installation** | npm package | Copy markdown files |
-| **Platform** | IDE + CLI | Terminal only |
-| **Complexity** | Comprehensive | Minimal |
-| **Customization** | Config files | Edit markdown |
-| **Best For** | Enterprise teams | Individual devs, small teams |
+### Learn More
+1. Read [QUICKREF.md](QUICKREF.md) for quick reference
+2. Read [USAGE.md](USAGE.md) for detailed guide
+3. Explore [workflows/](workflows/) for step-by-step guides
+4. Practice with a small feature
 
 ## Design Decisions
 
-### Why Only Two Personalities?
+### Why 3 Roles?
+Architect, Builder, and Tester represent the essential phases:
+- Planning → Building → Validating
 
-**Developer** and **Tester** cover 80% of daily coding tasks:
-- Building features (Developer)
-- Writing tests (Tester)
-- Debugging (Developer)
-- Ensuring quality (Tester)
+More roles add complexity without proportional value.
 
-Adding more personalities adds complexity without proportional value for most developers.
+### Why Spec-Driven?
+Specifications:
+- Eliminate ambiguity that AI amplifies
+- Enable 95%+ implementation accuracy
+- Prevent bugs 10x more effectively than testing
+- Create shared understanding for teams
 
 ### Why Terminal-Only?
-
 - Works with any AI CLI tool
 - No IDE dependencies
-- Easy to version control
-- Simple to customize
+- Simple to version control
+- Easy to customize
 - Fast to install
 
-### Why Markdown Files?
-
-- Human-readable
-- Easy to edit
-- No build step
+### Why Markdown?
+- Human-readable and editable
+- No build process needed
 - Version control friendly
 - Platform independent
+- AI-friendly format
 
-### Why Workflows?
+## Future Enhancements
 
-- Systematic approach to common tasks
-- Share best practices
-- Reduce cognitive load
-- Ensure consistency
-- Onboard new team members
+Potential additions:
+- Additional workflow templates
+- Language-specific customizations
+- CI/CD integration guides
+- Spec template library
+- Metrics tracking tools
 
 ## Target Audience
 
@@ -225,73 +339,34 @@ ShipIt is ideal for:
 
 1. **Individual Developers**
    - Want structured AI assistance
-   - Prefer terminal workflows
-   - Need both dev and test guidance
+   - Value quality over speed
+   - Prefer systematic approaches
 
 2. **Small Teams**
-   - Want shared conventions
-   - Need simple onboarding
-   - Value customization
+   - Need shared conventions
+   - Value explicit communication
+   - Want predictable outcomes
 
-3. **Terminal Enthusiasts**
-   - Prefer CLI tools
-   - Like minimal setups
-   - Enjoy markdown-based configs
+3. **Quality-Focused Developers**
+   - Demand high accuracy
+   - Reject "vibe coding"
+   - Value specification discipline
 
-4. **BMAD-METHOD Users**
-   - Want simpler alternative
-   - Need terminal-only version
-   - Prefer fewer personalities
-
-## Future Enhancements
-
-Possible additions:
-- More workflow templates
-- Additional personality variations
-- Team collaboration workflows
-- CI/CD integration guides
-- Language-specific customizations
-
-## Getting Started
-
-1. **Quick Start** (5 minutes)
-   ```bash
-   cp -r shipit/.claude /your/project/
-   # or
-   cp -r shipit/.gemini /your/project/
-   ```
-
-2. **Try It Out**
-   ```bash
-   /coder
-   # "Implement a simple calculator function"
-   ```
-
-3. **Customize** (optional)
-   ```bash
-   cp -r shipit/personalities ./
-   nano personalities/developer.md
-   ```
-
-4. **Learn More**
-   - Read USAGE.md for detailed guide
-   - Check QUICKREF.md for quick reference
-   - Explore workflows/ for detailed guides
-
-## Support & Contributing
-
-- **Issues**: Report bugs or request features
-- **Contributions**: Add workflows, improve docs
-- **Customizations**: Share your personality variants
+4. **AI-Assisted Development Practitioners**
+   - Want to maximize AI effectiveness
+   - Need consistent results
+   - Value clear role separation
 
 ## License
 
-MIT License - Use freely, modify as needed, share with others.
+MIT
 
 ## Acknowledgments
 
-Inspired by [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) - a comprehensive AI-driven agile development framework. Check it out for a more full-featured solution.
+- Inspired by [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
+- Based on Architect-Builder pattern for AI development
+- Informed by spec-driven development methodology
 
 ---
 
-**Build it. Test it. Ship it.** 🚀
+**Architect it. Build it. Test it. Ship it.** 🚀

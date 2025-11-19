@@ -1,486 +1,528 @@
 # ShipIt Usage Guide
 
-Learn how to use ShipIt's developer and tester personalities effectively.
+Learn how to use ShipIt's spec-driven development approach effectively.
 
-## Basic Usage
+## Overview
 
-### Activating Personalities
+ShipIt implements the **Architect-Builder-Tester** pattern with the **50-20-30 rule**:
 
-#### Developer Mode
+- **50% Planning & Thinking** (`/architect`) - Create specifications
+- **20% Building with AI** (`/builder`) - Execute with precision
+- **30% Testing & Validation** (`/tester`) - Validate against specs
+
+## Core Concept
+
+**"AI is an incredible executor, but a terrible architect."**
+
+ShipIt enforces role separation:
+1. **Architect** writes explicit specifications
+2. **Builder** implements exactly to spec
+3. **Tester** validates implementation against spec
+
+This prevents "vibe coding" and achieves 95%+ implementation accuracy.
+
+## The Three Personalities
+
+### Architect (`/architect`)
+
+**When to use:**
+- Starting a new feature
+- Designing system architecture
+- Making technical decisions
+- Creating implementation specifications
+
+**What it does:**
+- Explores problem space
+- Creates Product Requirements Documents (PRDs)
+- Makes technical decisions with justifications
+- Writes explicit implementation specs
+- Defines edge cases and error handling
+- Creates test cases
+
+**Workflow phases:**
+1. **Brainstorm**: Explore approaches, identify constraints
+2. **Document**: Write PRD with requirements and success criteria
+3. **Plan**: Make technical decisions, design architecture
+4. **Specify**: Create unambiguous implementation specs
+5. **Review**: Validate completeness and clarity
+
+**Example session:**
 ```bash
-/coder
+/architect
+
+> "I need to add user authentication to the app"
+
+[Architect asks clarifying questions...]
+- What authentication methods? (password, OAuth, MFA?)
+- What are the security requirements?
+- What's the session management strategy?
+
+[Then creates PRD...]
+- Problem statement
+- User stories
+- Functional requirements
+- Non-functional requirements
+- Acceptance criteria
+
+[Then creates specification...]
+- API endpoints with contracts
+- Data models and schemas
+- Error handling strategy
+- Security requirements
+- Edge case definitions
+- Test cases
 ```
 
-Activates developer personality with focus on:
-- Writing clean, maintainable code
-- Implementing features
-- Refactoring code
-- Debugging issues
+### Builder (`/builder`)
 
-#### Tester Mode
+**When to use:**
+- Implementing features from specs
+- Fixing bugs per specification
+- Refactoring code per spec
+
+**What it does:**
+- Reads specifications carefully
+- Implements exactly to spec (95%+ accuracy)
+- Uses AI for code generation with precise prompts
+- Validates continuously against acceptance criteria
+- Stops and asks when spec is ambiguous
+
+**Pre-build checklist:**
+Before writing any code, verify:
+- [ ] Specification is complete
+- [ ] Acceptance criteria are clear
+- [ ] Technical decisions documented
+- [ ] Edge cases specified
+- [ ] Error handling defined
+
+**If checklist fails → Switch to `/architect` to complete spec!**
+
+**Example session:**
 ```bash
-/tester
+/builder
+
+> "Implement the authentication system per spec"
+
+[Builder checks pre-build checklist...]
+✅ Spec is complete
+✅ API contracts defined
+✅ Edge cases specified
+✅ Error handling defined
+
+[Proceeds with implementation...]
+- Sets up environment
+- Implements function by function
+- Validates against acceptance criteria
+- Tests edge cases
+- Handles errors per spec
+
+[If ambiguity found...]
+❌ "Spec doesn't define behavior for expired tokens"
+→ Switches to /architect for clarification
 ```
 
-Activates tester personality with focus on:
+### Tester (`/tester`)
+
+**When to use:**
+- Validating implementation against spec
 - Creating test plans
 - Writing automated tests
 - Analyzing coverage
-- Ensuring quality
 
-### Switching Between Modes
+**What it does:**
+- Reads specification completely
+- Maps tests 1:1 to requirements
+- Tests all edge cases per spec
+- Tests all error conditions per spec
+- Reports deviations with precision
+- Measures spec coverage
 
-You can switch between personalities at any time:
+**Testing workflow:**
+1. **Understand Spec**: Extract requirements, edge cases, error conditions
+2. **Create Test Plan**: Map tests to spec requirements (1:1)
+3. **Write Tests**: Unit, integration, E2E tests
+4. **Execute**: Run tests, measure coverage
+5. **Report**: Document results with evidence
 
-```bash
-# Start in developer mode
-/coder
-# ... work on implementation ...
-
-# Switch to tester mode
-/tester
-# ... write tests for the implementation ...
-
-# Switch back to developer mode
-/coder
-# ... refactor based on test insights ...
-```
-
-## Workflows
-
-Each personality comes with guided workflows for common tasks.
-
-### Developer Workflows
-
-#### 1. Implement Feature
-
-Use this when building new functionality:
-
-```bash
-/coder
-# Then: "I need to implement user authentication"
-```
-
-The workflow guides you through:
-1. Understanding requirements
-2. Designing architecture
-3. Implementing code
-4. Quality checks
-5. Integration
-
-**Reference**: `workflows/developer/implement-feature.md`
-
-#### 2. Refactor Code
-
-Use this when improving existing code:
-
-```bash
-/coder
-# Then: "I want to refactor the payment processing module"
-```
-
-The workflow guides you through:
-1. Ensuring test coverage exists
-2. Identifying code smells
-3. Planning refactoring approach
-4. Making incremental changes
-5. Validating improvements
-
-**Reference**: `workflows/developer/refactor-code.md`
-
-#### 3. Debug Issue
-
-Use this when fixing bugs:
-
-```bash
-/coder
-# Then: "Users are getting 500 errors on checkout"
-```
-
-The workflow guides you through:
-1. Reproducing the issue
-2. Isolating the problem
-3. Forming hypotheses
-4. Testing solutions
-5. Preventing regression
-
-**Reference**: `workflows/developer/debug-issue.md`
-
-### Tester Workflows
-
-#### 1. Create Test Plan
-
-Use this when designing test strategy:
-
+**Example session:**
 ```bash
 /tester
-# Then: "I need a test plan for the new search feature"
+
+> "Validate the authentication implementation"
+
+[Tester reads spec and creates test matrix...]
+Requirement Matrix:
+- REQ-1: Validate email format → test_validates_email_format
+- REQ-2: Hash passwords → test_hashes_passwords
+- REQ-3: Return 401 for invalid creds → test_returns_401_invalid
+
+[Writes and runs tests...]
+✅ 15 tests passed
+❌ 2 tests failed
+
+[Reports violations...]
+❌ Spec Violation:
+   Section: 3.2.1
+   Requirement: "Return 401 for invalid credentials"
+   Expected: 401
+   Actual: 400
+   Test: test_returns_401_for_invalid_credentials
+
+→ Switches to /builder for fix
 ```
 
-The workflow guides you through:
-1. Understanding the feature
-2. Identifying test scenarios
-3. Designing test strategy
-4. Documenting test plan
-5. Prioritizing tests
+## Complete Development Cycles
 
-**Reference**: `workflows/tester/create-test-plan.md`
-
-#### 2. Write Tests
-
-Use this when implementing automated tests:
+### Cycle 1: New Feature
 
 ```bash
+# Phase 1: Architect (50% of time)
+/architect
+> "Add shopping cart feature to e-commerce app"
+
+[Explores problem space...]
+- User stories
+- Requirements
+- Technical decisions
+
+[Creates specification...]
+- API contracts
+- Data models
+- Edge cases
+- Test cases
+
+# Phase 2: Builder (20% of time)
+/builder
+> "Implement shopping cart per spec"
+
+[Implements with precision...]
+- Follows spec exactly
+- Validates continuously
+- 95%+ accuracy
+
+# Phase 3: Tester (30% of time)
 /tester
-# Then: "I need to write tests for the user service"
-```
+> "Validate shopping cart implementation"
 
-The workflow guides you through:
-1. Setting up test environment
-2. Writing unit tests
-3. Writing integration tests
-4. Using mocks effectively
-5. Ensuring test quality
+[Tests against spec...]
+- All requirements tested
+- All edge cases tested
+- 2 violations found
 
-**Reference**: `workflows/tester/write-tests.md`
+# Phase 4: Fix (part of 20%)
+/builder
+> "Fix shopping cart violations"
 
-#### 3. Review Coverage
+[Fixes issues...]
 
-Use this when analyzing test coverage:
-
-```bash
+# Phase 5: Re-validate (part of 30%)
 /tester
-# Then: "Analyze our current test coverage"
+> "Re-validate shopping cart"
+
+[Re-tests...]
+✅ All tests pass
+✅ Ready to ship!
 ```
 
-The workflow guides you through:
-1. Generating coverage reports
-2. Understanding metrics
-3. Identifying gaps
-4. Improving coverage
-5. Monitoring trends
-
-**Reference**: `workflows/tester/review-coverage.md`
-
-## Complete Development Cycle
-
-Here's how to use ShipIt for a complete feature development cycle:
-
-### Step 1: Plan (Developer Mode)
+### Cycle 2: Bug Fix
 
 ```bash
-/coder
-```
+# Phase 1: Spec the fix
+/architect
+> "Users getting 500 errors when cart has >10 items"
 
-"I need to implement a password reset feature"
+[Analyzes issue...]
+[Updates specification...]
+- Root cause identified
+- Fix requirements defined
+- Edge cases updated
+- New test cases added
 
-The developer personality will help you:
-- Clarify requirements
-- Design the solution
-- Plan the implementation
+# Phase 2: Implement fix
+/builder
+> "Fix cart overflow bug per spec"
 
-### Step 2: Implement (Developer Mode)
+[Implements fix exactly to spec...]
 
-Continue in developer mode to:
-- Write the code
-- Follow best practices
-- Handle edge cases
-- Document the code
-
-### Step 3: Test Planning (Tester Mode)
-
-```bash
+# Phase 3: Validate + Regression tests
 /tester
+> "Validate fix and add regression tests"
+
+[Validates fix works...]
+[Adds regression tests...]
+✅ Fix validated
+✅ Regression tests added
+✅ Ready to ship!
 ```
 
-"Create a test plan for the password reset feature"
-
-The tester personality will help you:
-- Design test scenarios
-- Identify edge cases
-- Plan test coverage
-
-### Step 4: Write Tests (Tester Mode)
-
-Continue in tester mode to:
-- Write unit tests
-- Write integration tests
-- Test error cases
-- Verify edge cases
-
-### Step 5: Verify Coverage (Tester Mode)
+### Cycle 3: Refactoring
 
 ```bash
+# Phase 1: Ensure test coverage
 /tester
+> "Check test coverage for payment module"
+
+[Analyzes coverage...]
+⚠️ Coverage: 65% (below 80% target)
+→ Need more tests first
+
+# Phase 2: Spec the refactoring
+/architect
+> "Refactor payment module for better testability"
+
+[Creates refactoring spec...]
+- Goals: Improve testability, reduce complexity
+- Constraints: No behavior changes
+- Technical decisions justified
+- Success criteria defined
+
+# Phase 3: Implement refactoring
+/builder
+> "Refactor payment module per spec"
+
+[Refactors incrementally...]
+- One change at a time
+- Tests pass after each change
+
+# Phase 4: Verify
+/tester
+> "Validate refactored payment module"
+
+[Validates...]
+✅ All tests still pass
+✅ Coverage increased to 85%
+✅ Complexity reduced
+✅ Ready to ship!
 ```
 
-"Analyze test coverage for password reset"
+## Decision Trees
 
-The tester personality will:
-- Check coverage metrics
-- Identify gaps
-- Suggest improvements
+### When Tester Finds Issues
 
-### Step 6: Refine (Developer Mode)
-
-```bash
-/coder
+```
+Issue Type?
+├─ Spec Violation (implementation ≠ spec)
+│  └─ Switch to /builder → Fix implementation
+├─ Spec Gap (behavior not specified)
+│  └─ Switch to /architect → Update spec
+├─ Spec Ambiguity (spec unclear)
+│  └─ Switch to /architect → Clarify spec
+└─ Regression (previously working, now broken)
+   └─ Switch to /builder → Investigate and fix
 ```
 
-"Refactor password reset based on test insights"
+### When Builder Gets Stuck
 
-Back in developer mode:
-- Improve code based on test findings
-- Fix any issues discovered
-- Optimize implementation
+```
+Problem Type?
+├─ Spec is ambiguous
+│  └─ Switch to /architect → Clarify spec
+├─ Edge case not defined
+│  └─ Switch to /architect → Define edge case
+├─ Technical decision needed
+│  └─ Switch to /architect → Make decision
+└─ Implementation complete
+   └─ Switch to /tester → Validate
+```
 
 ## Best Practices
 
-### 1. Use the Right Personality for the Task
+### 1. Always Start with Architect
 
-- **Building features?** → `/coder`
-- **Writing tests?** → `/tester`
-- **Fixing bugs?** → `/coder`
-- **Analyzing coverage?** → `/tester`
-
-### 2. Switch Personalities Often
-
-Don't stay in one mode too long:
-
+❌ Bad:
 ```bash
-# ✅ Good: Switch between modes
-/coder (implement feature)
-/tester (write tests)
-/coder (refactor based on tests)
-
-# ❌ Bad: Stay in one mode
-/coder (implement everything without testing)
+/builder
+> "Add search functionality"
+[Builder asks: "What kind of search? What fields? How to rank results?"]
+→ Wastes time, leads to rework
 ```
 
-### 3. Reference Workflows
-
-Each personality has detailed workflow guides. Use them!
-
+✅ Good:
 ```bash
-/coder
-# Say: "Show me the feature implementation workflow"
+/architect
+> "Add search functionality"
+[Architect asks clarifying questions, creates spec]
 
-/tester
-# Say: "Show me the test writing workflow"
+/builder
+> "Implement search per spec"
+[Builder executes with clarity]
 ```
 
-### 4. Customize to Your Needs
+### 2. Invest in Specification Quality
 
-Edit personality files to match your:
-- Coding standards
-- Testing approach
-- Team conventions
-- Tech stack
+**Time spent on specs prevents 10x the time in rework.**
+
+❌ Vague Spec:
+```
+- Handle errors appropriately
+- Make it fast
+- User-friendly interface
+```
+
+✅ Explicit Spec:
+```
+- Return 400 for validation errors, 500 for server errors
+- Response time <200ms at p95 for 1000 concurrent users
+- All actions completable in ≤3 clicks
+```
+
+### 3. Builder Never Assumes
+
+❌ Bad:
+```javascript
+// Spec doesn't say what to do with negative quantities
+// Builder assumes: treat as zero
+if (quantity < 0) quantity = 0;  // ❌ Assumption!
+```
+
+✅ Good:
+```
+// Spec doesn't say what to do with negative quantities
+// → Stop and ask Architect
+```
+
+### 4. Test the Spec, Not Assumptions
+
+❌ Bad:
+```javascript
+test('validates email', () => {
+  // Testing what tester thinks should happen
+  expect(validate('invalid')).toBe(false);
+});
+```
+
+✅ Good:
+```javascript
+/**
+ * Validates Spec Requirement 2.3.1:
+ * "Email must match regex: ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+ */
+test('rejects_email_without_at_symbol_per_spec_2_3_1', () => {
+  expect(validate('invalid')).toBe(false);
+});
+```
+
+### 5. Measure Success
+
+Track these metrics:
+- **Spec Completeness**: Are all requirements specified?
+- **Implementation Accuracy**: How many spec violations found?
+- **Spec Coverage**: Are all requirements tested?
+- **First-Pass Success**: Tests pass without Builder fixes?
+
+Target metrics:
+- Spec Completeness: 100%
+- Implementation Accuracy: 95%+
+- Spec Coverage: 100%
+- First-Pass Success: 80%+
 
 ## Advanced Usage
 
-### Custom Workflows
+### Team Customization
 
-Create custom workflows for your team:
+Create team-specific personalities:
 
 ```bash
-# Add custom developer workflow
-nano workflows/developer/deploy-feature.md
-
-# Add custom tester workflow
-nano workflows/tester/security-testing.md
-```
-
-Reference them in your sessions:
-```bash
-/coder
-# "Follow the deploy-feature workflow"
-```
-
-### Personality Customization
-
-Tailor personalities to your stack:
-
-```markdown
-# In personalities/developer.md
-
+# personalities/architect.md
 ## Your Tech Stack
 - Language: TypeScript
-- Framework: React + Next.js
+- Framework: Next.js 14
 - Database: PostgreSQL
-- API: GraphQL
+- API: tRPC
 
-## Your Conventions
-- Use functional components
-- Prefer hooks over classes
-- Write tests with Jest and React Testing Library
+## Your Standards
+- Use Zod for validation
+- Prefer server actions over API routes
+- Use Prisma for database access
 ```
 
-### Team Integration
+### Custom Workflows
 
-Set up ShipIt for your team:
-
-1. **Create shared configuration:**
-   ```bash
-   # In your team repo
-   .claude/
-     commands/
-       coder.md
-       tester.md
-   personalities/
-     developer.md
-     tester.md
-   workflows/
-     developer/
-     tester/
-   ```
-
-2. **Document team conventions:**
-   - Add team-specific coding standards
-   - Include testing requirements
-   - Reference internal tools
-
-3. **Share workflows:**
-   - Create workflows for common team tasks
-   - Document deployment procedures
-   - Add troubleshooting guides
-
-## Tips & Tricks
-
-### Tip 1: Use Workflows as Checklists
-
-Workflows include checklists - use them!
-
-```markdown
-## Best Practices Checklist
-- [ ] Meaningful variable/function names
-- [ ] Functions do one thing well
-- [ ] Proper error handling
-- [ ] Input validation
-```
-
-### Tip 2: Combine with Git
+Add team-specific workflows:
 
 ```bash
-# Feature branch workflow
-/coder
-"Create feature branch and implement user profile"
+# workflows/architect/api-design.md
+## Team API Design Workflow
 
-# Testing workflow
-/tester
-"Write tests for user profile feature"
-
-# Review workflow
-/coder
-"Review code and prepare for PR"
+1. Follow RESTful conventions
+2. Use tRPC for type safety
+3. Implement rate limiting
+4. Document with OpenAPI
+...
 ```
 
-### Tip 3: Ask for Specific Help
-
-Be specific about what you need:
+### Integration with Tools
 
 ```bash
-/coder
-"Debug the authentication issue - users can't log in"
+# Use with git
+/architect → Create feature-spec.md
+/builder → Implement on feature branch
+/tester → Validate before PR
 
-/tester
-"Write unit tests for the calculateDiscount function"
+# Use with CI/CD
+- Architect outputs: specs/*.md
+- Builder outputs: src/**/*.ts
+- Tester outputs: tests/**/*.test.ts
+- CI validates: All tests pass, coverage >80%
 ```
 
-### Tip 4: Reference Previous Work
+## Troubleshooting
 
-Both personalities maintain context:
+### "I keep switching between roles"
 
-```bash
-/coder
-"Implement the shopping cart"
-# ... implementation happens ...
-
-/tester
-"Write tests for the shopping cart we just built"
-# Tester has context from developer work
+This is normal! The cycle is:
+```
+Architect → Builder → Tester → Builder (fixes) → Tester → Ship
+                 ↑              ↓
+                 └─ Architect (clarify) ─┘
 ```
 
-## Examples
+### "Specs take too long to write"
 
-### Example 1: New Feature
+Remember the 50-20-30 rule:
+- **50% spec time is an investment** that prevents rework
+- Time spent on specs < Time saved on rework + debugging
+- Aim for spec completeness, not speed
 
-```
-User: /coder
-User: I need to add a "favorites" feature to save items
+### "Builder keeps finding spec gaps"
 
-Developer: Let me help you implement the favorites feature...
-[Guides through implementation]
+This is good! It means:
+- Builder is following discipline (not assuming)
+- Spec needs improvement
+- Better to find gaps early than late
 
-User: /tester
-User: Create tests for the favorites feature
+Fix: Improve Architect phase over time.
 
-Tester: I'll create a comprehensive test plan...
-[Guides through test creation]
-```
+### "Tests are failing"
 
-### Example 2: Bug Fix
-
-```
-User: /coder
-User: Users report that search is broken for special characters
-
-Developer: Let me help debug this systematically...
-[Guides through debugging workflow]
-
-User: /tester
-User: Add tests to prevent this bug from happening again
-
-Tester: Let me create regression tests...
-[Guides through test implementation]
-```
-
-### Example 3: Refactoring
-
-```
-User: /tester
-User: Check coverage on the payment module
-
-Tester: Analyzing coverage...
-[Identifies low coverage areas]
-
-User: /coder
-User: Refactor payment module to improve testability
-
-Developer: Let me guide you through refactoring...
-[Guides through refactoring]
-
-User: /tester
-User: Now write comprehensive tests for the refactored code
-
-Tester: Let's ensure full coverage...
-[Guides through test writing]
-```
+Check issue type:
+1. **Spec violation** → Builder fixes implementation
+2. **Spec gap** → Architect updates spec
+3. **Spec ambiguity** → Architect clarifies
+4. **Wrong test** → Tester fixes test to match spec
 
 ## FAQ
 
-**Q: Can I use both personalities at once?**
-A: No, activate one at a time. Switch between them as needed.
+**Q: Do I always need 50-20-30?**
+A: It's a guideline. Small bugs might be 20-40-40. Large features might be 60-20-20. Adjust as needed.
 
-**Q: Do I need both .claude and .gemini directories?**
-A: Only if you use both tools. Install only what you need.
+**Q: Can I skip Architect for small changes?**
+A: For trivial changes (typo fixes, etc.), yes. For anything with logic, no.
 
-**Q: Can I modify the personalities?**
-A: Yes! Edit `personalities/*.md` to customize behavior.
+**Q: What if Builder and Tester disagree?**
+A: Spec is the source of truth. If spec is ambiguous, Architect clarifies.
 
-**Q: How do I add new workflows?**
-A: Create markdown files in `workflows/developer/` or `workflows/tester/`
+**Q: How detailed should specs be?**
+A: Detailed enough that Builder can implement with 95%+ accuracy without asking questions.
 
-**Q: Will this work with other AI assistants?**
-A: Currently designed for Claude Code and Gemini CLI. May work with others that support similar command structures.
-
-## Next Steps
-
-- Explore workflow guides in `workflows/`
-- Customize personalities in `personalities/`
-- Try a complete feature cycle
-- Share with your team
+**Q: Can one person use all three roles?**
+A: Yes! The roles represent mindsets/phases, not different people.
 
 ---
 
-**Build it. Test it. Ship it.** 🚀
+**Next Steps:**
+- Read [QUICKREF.md](QUICKREF.md) for quick reference
+- Explore [workflows/](workflows/) for detailed guides
+- Start with a small feature to learn the pattern
+
+**Remember: Architect it. Build it. Test it. Ship it.** 🚀

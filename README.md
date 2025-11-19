@@ -1,52 +1,70 @@
 # ShipIt 🚀
 
-A terminal-based CLI framework with developer and tester personalities for Claude Code and Gemini CLI.
+A terminal-based CLI framework with **spec-driven development** personalities for Claude Code and Gemini CLI.
 
-**Build it. Test it. Ship it.**
+**Architect it. Build it. Test it. Ship it.**
 
-Inspired by [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD), ShipIt provides a streamlined, terminal-focused workflow system with just two essential personalities: Developer and Tester.
+Inspired by [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) and the Architect-Builder pattern for AI development, ShipIt provides a streamlined, specification-driven workflow system with three essential roles: Architect, Builder, and Tester.
 
 ## Why ShipIt?
 
-- **Simple & Focused**: Just two personalities - no complexity overhead
+- **Spec-Driven**: Specifications first, implementation second - eliminate "vibe coding"
+- **Role Separation**: Clear separation between planning, building, and testing
+- **95%+ Accuracy**: AI executes specs with precision when given clarity
 - **Terminal-First**: Pure CLI experience, works anywhere
 - **Multi-Platform**: Claude Code and Gemini CLI support
-- **Workflow-Driven**: Guided processes for common tasks
 - **Easy to Customize**: Markdown files you can edit
+
+## The 50-20-30 Rule
+
+ShipIt follows the proven time allocation for AI-assisted development:
+
+- **50% Planning & Thinking** (Architect) - Requirements, specs, architecture
+- **20% Building with AI** (Builder) - Precision implementation
+- **30% Testing & Validation** (Tester) - Spec validation and quality assurance
+
+## Core Philosophy
+
+**"AI is an incredible executor, but a terrible architect."**
+
+ShipIt separates these concerns:
+- **Humans** define the "what" and "how" with explicit specifications
+- **AI** executes the "build" with 95%+ accuracy
+- **Tests** validate the contract between spec and implementation
 
 ## Features
 
-- **Two Personalities**: Switch between Developer and Tester modes with specialized prompts
-- **Simple Commands**: `/coder` and `/tester` to assume different roles
+- **Three Personalities**: Switch between Architect, Builder, and Tester modes
+- **Spec-Driven Workflows**: Guided processes from brainstorming to validation
+- **No Vibe Coding**: Reject ambiguity, demand explicit specifications
 - **Multi-Platform**: Works with Claude Code and Gemini CLI
 - **Terminal-Only**: Pure CLI experience, no IDE dependencies
-- **Workflow-Driven**: Guided workflows for common dev and test tasks
 - **Zero Dependencies**: Just markdown files - no installation needed
 
 ## Project Structure
 
 ```
 shipit/
-  .claude/
-    commands/
-      coder.md          # Developer personality
-      tester.md         # Tester personality
-  .gemini/
-    commands/
-      coder.md          # Developer personality
-      tester.md         # Tester personality
-  personalities/
-    developer.md        # Developer personality definition
-    tester.md           # Tester personality definition
-  workflows/
-    developer/
-      implement-feature.md
-      refactor-code.md
-      debug-issue.md
+  .claude/commands/          # Claude Code slash commands
+    architect.md            # /architect command
+    builder.md              # /builder command
+    tester.md               # /tester command
+  .gemini/commands/          # Gemini CLI slash commands
+    architect.md            # /architect command
+    builder.md              # /builder command
+    tester.md               # /tester command
+  personalities/             # Personality definitions
+    architect.md            # Architect role & principles
+    builder.md              # Builder role & principles
+    tester.md               # Tester role & principles
+  workflows/                 # Step-by-step workflow guides
+    architect/
+      brainstorm-and-document.md
+      plan-and-specify.md
+    builder/
+      implement-from-spec.md
     tester/
-      create-test-plan.md
-      write-tests.md
-      review-coverage.md
+      validate-against-spec.md
   README.md
   INSTALL.md
   USAGE.md
@@ -64,8 +82,9 @@ ShipIt is just markdown files - no npm install, no dependencies. Simply copy the
 cp -r /path/to/shipit/.claude /path/to/your/project/
 
 # That's it! Now you can use:
-/coder    # Activate developer mode
-/tester   # Activate tester mode
+/architect    # Activate architect mode
+/builder      # Activate builder mode
+/tester       # Activate tester mode
 ```
 
 ### For Gemini CLI
@@ -75,8 +94,9 @@ cp -r /path/to/shipit/.claude /path/to/your/project/
 cp -r /path/to/shipit/.gemini /path/to/your/project/
 
 # That's it! Now you can use:
-/coder    # Activate developer mode
-/tester   # Activate tester mode
+/architect    # Activate architect mode
+/builder      # Activate builder mode
+/tester       # Activate tester mode
 ```
 
 ### Optional: Add Personalities & Workflows (Recommended)
@@ -93,31 +113,58 @@ cp -r /path/to/shipit/workflows /path/to/your/project/
 
 ## Usage
 
-### Developer Mode (`/coder`)
+### Architect Mode (`/architect`)
 
 ```bash
-/coder
+/architect
 ```
 
-Activates developer personality with workflows for:
+Activates architect personality focused on:
 
-**Feature Implementation**
+**Brainstorming & Documentation**
 - Requirements analysis
+- Problem space exploration
+- PRD creation
+- Success criteria definition
+
+**Planning & Specification**
 - Architecture design
-- Clean code implementation
-- Documentation
+- Technical decisions with justifications
+- API contracts and data models
+- Explicit implementation specs
+- Edge case enumeration
 
-**Code Refactoring**
-- Test coverage verification
-- Code smell identification
-- Incremental improvements
-- Quality validation
+**Key Principles**:
+- "No Vibe Coding" - Reject ambiguity
+- Explicit over implicit
+- Concrete over abstract
+- Complete over partial
 
-**Debugging**
-- Issue reproduction
-- Root cause analysis
-- Systematic fixing
-- Regression prevention
+### Builder Mode (`/builder`)
+
+```bash
+/builder
+```
+
+Activates builder personality focused on:
+
+**Precision Implementation**
+- Build exactly to specification
+- 95%+ accuracy on first attempt
+- AI-assisted coding with precise prompts
+- Continuous validation against spec
+
+**Code Quality**
+- Clean, maintainable code
+- SOLID principles
+- Proper error handling
+- Inline documentation
+
+**Key Principles**:
+- Spec first, always
+- Question ambiguity
+- Defer architectural decisions to Architect
+- Validate continuously
 
 ### Tester Mode (`/tester`)
 
@@ -125,63 +172,113 @@ Activates developer personality with workflows for:
 /tester
 ```
 
-Activates tester personality with workflows for:
+Activates tester personality focused on:
 
-**Test Planning**
-- Scenario identification
-- Coverage strategy
-- Test pyramid design
-- Priority setting
+**Spec Validation**
+- Validate implementation against specification
+- 100% spec coverage
+- 1:1 mapping of tests to requirements
+- Precise deviation reporting
 
-**Test Implementation**
-- Unit test writing
-- Integration testing
-- E2E test creation
-- Mock/stub usage
+**Test Automation**
+- Unit, integration, and E2E tests
+- Edge case testing
+- Error condition testing
+- Performance validation
 
-**Coverage Analysis**
-- Metrics review
-- Gap identification
-- Quality improvement
-- Trend monitoring
+**Key Principles**:
+- Test the spec, not assumptions
+- Report deviations precisely
+- 100% spec requirement coverage
 
 ### Complete Development Cycle
 
 ```bash
-# 1. Implement feature
-/coder
-> "Implement user authentication"
+# 1. Architect the solution
+/architect
+> "I need to add a discount calculation feature"
+[Creates PRD, designs API, writes implementation spec]
 
-# 2. Write tests
+# 2. Build to specification
+/builder
+> "Implement the discount calculation per spec"
+[Builds with 95%+ accuracy to spec]
+
+# 3. Validate against spec
 /tester
-> "Create test plan for authentication"
+> "Validate discount calculation implementation"
+[Tests all requirements, edge cases, error conditions]
 
-# 3. Check coverage
-/tester
-> "Analyze test coverage"
-
-# 4. Refine implementation
-/coder
-> "Refactor based on test insights"
+# 4. Refine if needed
+/builder  # Fix any spec violations
+/architect  # Update spec if gaps found
 ```
-
-See [USAGE.md](USAGE.md) for detailed usage guide.
 
 ## Workflows
 
 Each personality includes detailed workflow guides:
 
-### Developer Workflows
-- **implement-feature.md** - Systematic feature development
-- **refactor-code.md** - Safe code improvement
-- **debug-issue.md** - Bug tracking and fixing
+### Architect Workflows
+- **brainstorm-and-document.md** - Problem exploration and PRD creation
+- **plan-and-specify.md** - Technical design and implementation specs
+
+### Builder Workflows
+- **implement-from-spec.md** - Precision implementation guide
 
 ### Tester Workflows
-- **create-test-plan.md** - Test strategy design
-- **write-tests.md** - Test implementation guide
-- **review-coverage.md** - Coverage analysis
+- **validate-against-spec.md** - Spec validation and testing
 
 All workflows are in the `workflows/` directory.
+
+## Examples
+
+### Example 1: New Feature
+
+```bash
+$ /architect
+> "Add shopping cart functionality"
+
+[Architect creates PRD with requirements, designs API, writes specs...]
+
+$ /builder
+> "Implement shopping cart per specification"
+
+[Builder implements exactly to spec with 95%+ accuracy...]
+
+$ /tester
+> "Validate shopping cart implementation"
+
+[Tester validates all requirements, finds 2 spec violations...]
+
+$ /builder
+> "Fix violations in shopping cart"
+
+[Builder fixes issues, validates again...]
+
+$ /tester
+> "Re-validate shopping cart"
+
+[All tests pass - ready to ship! ✅]
+```
+
+### Example 2: Bug Fix
+
+```bash
+$ /architect
+> "Users getting 500 errors on checkout - spec the fix"
+
+[Architect analyzes issue, updates spec with fix requirements...]
+
+$ /builder
+> "Implement checkout fix per spec"
+
+[Builder fixes implementation to match spec...]
+
+$ /tester
+> "Add regression tests for checkout bug"
+
+[Tester creates tests to prevent regression...]
+```
 
 ## Customization
 
@@ -194,7 +291,8 @@ ShipIt is fully customizable:
 cp -r shipit/personalities ./
 
 # Edit to match your needs
-nano personalities/developer.md
+nano personalities/architect.md
+nano personalities/builder.md
 nano personalities/tester.md
 ```
 
@@ -205,7 +303,7 @@ nano personalities/tester.md
 cp -r shipit/workflows ./
 
 # Add your own
-nano workflows/developer/my-workflow.md
+nano workflows/architect/my-workflow.md
 ```
 
 ### Team Configuration
@@ -223,54 +321,27 @@ workflows/                 # Team processes
 
 - [Installation Guide](INSTALL.md) - Setup instructions
 - [Usage Guide](USAGE.md) - How to use ShipIt effectively
+- [Quick Reference](QUICKREF.md) - One-page cheat sheet
 - [Workflows](workflows/) - Detailed workflow guides
 
 ## Comparison with BMAD-METHOD
 
 | Feature | BMAD-METHOD | ShipIt |
 |---------|-------------|--------|
-| Personalities | 19+ agents | 2 (Developer, Tester) |
-| Workflows | 50+ workflows | 6 core workflows |
-| Focus | Enterprise development | Terminal CLI simplicity |
+| Approach | 19+ agents | 3 roles (Architect, Builder, Tester) |
+| Workflows | 50+ workflows | 4 core workflows |
+| Focus | Enterprise development | Spec-driven AI development |
+| Philosophy | Multi-agent collaboration | Role separation + specs |
 | Platform | IDE + CLI | Terminal only |
 | Complexity | Full-featured | Minimal & focused |
 | Installation | npm package | Copy markdown files |
 
-ShipIt is for developers who want the BMAD-METHOD workflow concept but prefer:
+ShipIt is for developers who want:
+- Spec-driven AI development
+- Clear role separation
 - Terminal-only usage
 - Minimal complexity
-- Easy customization
-- Just the essentials
-
-## Examples
-
-### Example 1: New Feature
-
-```bash
-$ /coder
-> "I need to add a shopping cart feature"
-
-[Developer guides through implementation...]
-
-$ /tester
-> "Write tests for the shopping cart"
-
-[Tester guides through test creation...]
-```
-
-### Example 2: Bug Fix
-
-```bash
-$ /coder
-> "Users getting 500 errors on checkout"
-
-[Developer guides through debugging...]
-
-$ /tester
-> "Add regression tests"
-
-[Tester guides through test writing...]
-```
+- High implementation accuracy
 
 ## Contributing
 
@@ -286,8 +357,10 @@ MIT
 
 ## Acknowledgments
 
-Inspired by [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) - check it out for a more comprehensive AI development framework.
+- Inspired by [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)
+- Based on the Architect-Builder pattern for AI development
+- Informed by spec-driven development methodology
 
 ---
 
-**Ready to build, test, and ship with confidence!** 🚀
+**Ready to architect, build, test, and ship with confidence!** 🚀

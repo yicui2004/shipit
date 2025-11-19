@@ -1,268 +1,377 @@
 # ShipIt Installation Guide
 
-ShipIt is just markdown files - no package manager, no dependencies, no build step. Just copy and use!
+ShipIt is just markdown files - no dependencies, no build process. Installation means copying files.
 
-## Quick Start (30 seconds)
+## Quick Install
 
 ### For Claude Code
 
 ```bash
-# Copy the .claude folder to your project
-cp -r /path/to/shipit/.claude /path/to/your/project/
+# From your project directory
+cp -r /path/to/shipit/.claude .
 
-# Done! Start using it:
-/coder    # Activate developer mode
-/tester   # Activate tester mode
+# Done! You can now use:
+# /architect
+# /builder
+# /tester
 ```
 
 ### For Gemini CLI
 
 ```bash
-# Copy the .gemini folder to your project
-cp -r /path/to/shipit/.gemini /path/to/your/project/
+# From your project directory
+cp -r /path/to/shipit/.gemini .
 
-# Done! Start using it:
-/coder    # Activate developer mode
-/tester   # Activate tester mode
+# Done! You can now use:
+# /architect
+# /builder
+# /tester
 ```
 
-### Optional: Add Personalities & Workflows
+## Recommended Install
+
+For best experience, also copy personalities and workflows:
 
 ```bash
+# Copy command files
+cp -r /path/to/shipit/.claude .   # Or .gemini
+
 # Copy personality definitions (referenced by commands)
-cp -r /path/to/shipit/personalities /path/to/your/project/
+cp -r /path/to/shipit/personalities .
 
 # Copy workflow guides (helpful references)
-cp -r /path/to/shipit/workflows /path/to/your/project/
-```
-
-## Installation Options
-
-### Option 1: Project-Specific Installation
-
-Install ShipIt in a specific project directory:
-
-```bash
-# Navigate to your project
-cd /path/to/your/project
-
-# For Claude Code
-cp -r /path/to/shipit/.claude .
-
-# For Gemini CLI
-cp -r /path/to/shipit/.gemini .
-```
-
-### Option 2: Global Installation (All Projects)
-
-Install ShipIt globally to use in any project:
-
-#### Claude Code Global Setup
-
-1. Create global commands directory (if not exists):
-   ```bash
-   mkdir -p ~/.claude/commands
-   ```
-
-2. Copy commands:
-   ```bash
-   cp shipit/.claude/commands/* ~/.claude/commands/
-   ```
-
-3. Copy personality files:
-   ```bash
-   cp -r shipit/personalities ~/shipit-personalities
-   ```
-
-4. Update command files to reference global personalities:
-   ```bash
-   # Edit ~/.claude/commands/coder.md
-   # Change: {{file:personalities/developer.md}}
-   # To: {{file:~/shipit-personalities/developer.md}}
-   ```
-
-#### Gemini CLI Global Setup
-
-1. Create global commands directory (if not exists):
-   ```bash
-   mkdir -p ~/.gemini/commands
-   ```
-
-2. Copy commands:
-   ```bash
-   cp shipit/.gemini/commands/* ~/.gemini/commands/
-   ```
-
-### Option 3: Template Repository
-
-Create a template repository with ShipIt pre-installed:
-
-```bash
-# Create template repo
-mkdir my-dev-template
-cd my-dev-template
-
-# Copy ShipIt structure
-cp -r /path/to/shipit/.claude .
-cp -r /path/to/shipit/.gemini .
-cp -r /path/to/shipit/personalities .
 cp -r /path/to/shipit/workflows .
-
-# Initialize git
-git init
-git add .
-git commit -m "Add ShipIt framework"
-
-# Push to GitHub as template
-gh repo create my-dev-template --public --template
 ```
 
-Now you can use this as a template for new projects!
-
-## Verification
-
-### Test Claude Code Installation
-
-```bash
-# In your project directory
-ls -la .claude/commands/
-
-# You should see:
-# coder.md
-# tester.md
-```
-
-### Test Gemini CLI Installation
-
-```bash
-# In your project directory
-ls -la .gemini/commands/
-
-# You should see:
-# coder.md
-# tester.md
-```
-
-## Directory Structure After Installation
+Your project structure will be:
 
 ```
 your-project/
-  .claude/              # Claude Code integration
+  .claude/              # or .gemini/
     commands/
-      coder.md
+      architect.md
+      builder.md
       tester.md
-  .gemini/              # Gemini CLI integration
-    commands/
-      coder.md
-      tester.md
-  personalities/        # (Optional) Local personality definitions
-    developer.md
+  personalities/
+    architect.md
+    builder.md
     tester.md
-  workflows/            # (Optional) Workflow guides
-    developer/
+  workflows/
+    architect/
+      brainstorm-and-document.md
+      plan-and-specify.md
+    builder/
+      implement-from-spec.md
     tester/
+      validate-against-spec.md
+  [your code files...]
 ```
 
-## Customization
+## Platform-Specific Instructions
 
-### Customize Personalities
+### Claude Code
 
-1. Copy personality files to your project:
-   ```bash
-   cp -r shipit/personalities ./
-   ```
+Claude Code automatically discovers slash commands in `.claude/commands/`:
 
-2. Edit personality definitions:
-   ```bash
-   # Customize developer personality
-   nano personalities/developer.md
+1. Copy `.claude/` folder to your project root
+2. Restart Claude Code or run `/help` to refresh commands
+3. Run `/architect`, `/builder`, or `/tester`
 
-   # Customize tester personality
-   nano personalities/tester.md
-   ```
+**File References:**
+Claude Code commands use `{{file:personalities/architect.md}}` to include personality files. This requires the `personalities/` folder.
+
+### Gemini CLI
+
+Gemini CLI automatically discovers slash commands in `.gemini/commands/`:
+
+1. Copy `.gemini/` folder to your project root
+2. Restart Gemini CLI or reload commands
+3. Run `/architect`, `/builder`, or `/tester`
+
+**Inline Content:**
+Gemini commands have personality content inline (not referenced), so the `personalities/` folder is optional.
+
+## Verification
+
+Test your installation:
+
+```bash
+# List available commands
+/help
+
+# Should show:
+# /architect - Activate Architect personality for specification and design
+# /builder - Activate Builder personality for precision implementation
+# /tester - Activate Tester personality for spec validation
+
+# Test a command
+/architect
+
+# You should see the architect personality activation message
+```
+
+## Customization After Install
+
+### Customize for Your Team
+
+```bash
+# Edit personalities to match your tech stack
+nano personalities/architect.md
+
+# Add section:
+## Your Tech Stack
+- Language: [Your language]
+- Framework: [Your framework]
+- Database: [Your database]
+```
 
 ### Add Custom Workflows
 
-1. Copy workflow templates:
-   ```bash
-   cp -r shipit/workflows ./
-   ```
+```bash
+# Create custom workflow
+nano workflows/architect/your-custom-workflow.md
 
-2. Add your own workflows:
-   ```bash
-   # Add custom developer workflow
-   nano workflows/developer/my-custom-workflow.md
+# Reference it in your work
+/architect
+> "Follow the your-custom-workflow"
+```
 
-   # Add custom tester workflow
-   nano workflows/tester/my-custom-workflow.md
-   ```
+### Version Control
+
+Add to your `.gitignore` if you want to keep ShipIt project-specific:
+
+```gitignore
+# Don't commit ShipIt files (team members install separately)
+.claude/commands/
+.gemini/commands/
+personalities/
+workflows/
+```
+
+Or commit them if you want team-wide standard:
+
+```bash
+# Commit to share with team
+git add .claude/ personalities/ workflows/
+git commit -m "Add ShipIt spec-driven development framework"
+```
+
+## Multiple Projects
+
+### Option 1: Install in Each Project
+
+```bash
+# Project 1
+cd ~/projects/app1
+cp -r ~/shipit/.claude .
+
+# Project 2
+cd ~/projects/app2
+cp -r ~/shipit/.claude .
+```
+
+**Pros:**
+- Customize per project
+- Changes don't affect other projects
+
+**Cons:**
+- Must update each project separately
+
+### Option 2: Global Install (Symlink)
+
+```bash
+# Install once globally
+mkdir -p ~/.shipit
+cp -r /path/to/shipit/* ~/.shipit/
+
+# Symlink in each project
+cd ~/projects/app1
+ln -s ~/.shipit/.claude .claude
+ln -s ~/.shipit/personalities personalities
+ln -s ~/.shipit/workflows workflows
+
+cd ~/projects/app2
+ln -s ~/.shipit/.claude .claude
+ln -s ~/.shipit/personalities personalities
+ln -s ~/.shipit/workflows workflows
+```
+
+**Pros:**
+- Update once, affects all projects
+- Consistent across projects
+
+**Cons:**
+- Can't customize per project
+- Some tools don't follow symlinks
+
+## Updating ShipIt
+
+When new versions of ShipIt are released:
+
+```bash
+# Backup your customizations
+cp -r .claude .claude.backup
+cp -r personalities personalities.backup
+
+# Pull new version
+cd /path/to/shipit
+git pull
+
+# Copy updates to your project
+cd ~/your-project
+cp -r /path/to/shipit/.claude .
+cp -r /path/to/shipit/personalities .
+cp -r /path/to/shipit/workflows .
+
+# Merge your customizations if needed
+# Compare .backup files with new files
+```
+
+## Uninstalling
+
+```bash
+# Remove ShipIt files
+rm -rf .claude/commands/architect.md
+rm -rf .claude/commands/builder.md
+rm -rf .claude/commands/tester.md
+rm -rf personalities/
+rm -rf workflows/
+
+# Or remove everything
+rm -rf .claude
+rm -rf .gemini
+rm -rf personalities
+rm -rf workflows
+```
 
 ## Troubleshooting
 
 ### Commands Not Showing Up
 
 **Claude Code:**
-- Ensure `.claude/commands/` exists in your project root
-- Check file naming: `coder.md`, `tester.md`
-- Restart Claude Code if needed
+1. Verify `.claude/commands/` exists in project root
+2. Check file permissions (should be readable)
+3. Restart Claude Code
+4. Run `/help` to refresh
 
 **Gemini CLI:**
-- Ensure `.gemini/commands/` exists in your project root
-- Check file naming: `coder.md`, `tester.md`
-- Restart Gemini CLI if needed
+1. Verify `.gemini/commands/` exists in project root
+2. Check file permissions
+3. Restart Gemini CLI
+4. Check for command conflicts
 
-### Personality Not Loading
+### File Reference Errors
 
-- Check file path references in command files
-- Ensure `personalities/` directory exists if using local personalities
-- Verify file permissions (should be readable)
-
-### File References Not Working
-
-Claude Code uses `{{file:path}}` syntax:
-```markdown
-{{file:personalities/developer.md}}
+```
+Error: File not found: personalities/architect.md
 ```
 
-Ensure:
-- Path is relative to project root
-- File exists and is readable
-- No syntax errors in the file
+**Fix:**
+```bash
+# Copy personalities folder
+cp -r /path/to/shipit/personalities .
+```
 
-## Uninstallation
+Claude Code commands use `{{file:...}}` references. Ensure referenced files exist.
 
-To remove ShipIt from a project:
+### Permission Errors
 
 ```bash
-# Remove Claude Code integration
-rm -rf .claude/commands/coder.md .claude/commands/tester.md
+# Fix permissions
+chmod -R 644 .claude/commands/*.md
+chmod -R 644 personalities/*.md
+chmod -R 644 workflows/**/*.md
+```
 
-# Remove Gemini CLI integration
-rm -rf .gemini/commands/coder.md .gemini/commands/tester.md
+### Command Conflicts
 
-# Remove personalities (if installed locally)
-rm -rf personalities/
+If you have existing commands named `/architect`, `/builder`, or `/tester`:
 
-# Remove workflows (if installed locally)
-rm -rf workflows/
+1. Rename ShipIt commands:
+```bash
+mv .claude/commands/architect.md .claude/commands/spec-architect.md
+# Update frontmatter 'description' in file
+```
+
+2. Or rename your existing commands
+
+## Advanced Setup
+
+### Team Configuration
+
+Create a team repo for shared ShipIt configuration:
+
+```bash
+# team-shipit-config/
+.claude/
+  commands/
+    architect.md      # Team-customized
+    builder.md
+    tester.md
+personalities/
+  architect.md        # Team standards
+  builder.md
+  tester.md
+workflows/
+  architect/
+    team-api-design.md  # Team-specific workflows
+    team-security.md
+  builder/
+    team-implementation.md
+  tester/
+    team-testing.md
+README.md            # Team usage guide
+```
+
+Team members install:
+
+```bash
+git clone https://github.com/your-team/shipit-config
+cd your-project
+cp -r ../shipit-config/.claude .
+cp -r ../shipit-config/personalities .
+cp -r ../shipit-config/workflows .
+```
+
+### CI/CD Integration
+
+```yaml
+# .github/workflows/shipit-validate.yml
+name: Validate Spec Coverage
+
+on: [pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Check for specs
+        run: |
+          # Ensure specs exist for new features
+          if [ ! -f "specs/feature.md" ]; then
+            echo "Error: No spec found. Run /architect first!"
+            exit 1
+          fi
+      - name: Run tests
+        run: npm test
+      - name: Check coverage
+        run: |
+          # Ensure 80%+ coverage
+          npm test -- --coverage --coverageThreshold='{"global":{"lines":80}}'
 ```
 
 ## Next Steps
 
-After installation:
-
-1. **Read** [USAGE.md](USAGE.md) for detailed usage instructions
-2. **Try** `/coder` to activate developer mode
-3. **Try** `/tester` to activate tester mode
-4. **Explore** workflow guides in `workflows/` directory
-5. **Customize** personalities to fit your workflow
-
-## Support
-
-- Issues: https://github.com/yourusername/shipit/issues
-- Documentation: [README.md](README.md)
-- Workflows: See `workflows/` directory
+1. ✅ Installation complete
+2. Read [QUICKREF.md](QUICKREF.md) for quick reference
+3. Read [USAGE.md](USAGE.md) for detailed usage guide
+4. Try a small feature:
+   ```bash
+   /architect
+   > "I want to add a simple calculator function"
+   ```
 
 ---
 
-**Ready to ship code with confidence!** 🚀
+**Installation complete! Start shipping with confidence.** 🚀
